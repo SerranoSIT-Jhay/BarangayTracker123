@@ -1,0 +1,53 @@
+﻿@page
+@model BarangayTracker.Pages.IndexModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Residents</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Residents List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Resident_Id</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>PhoneNumber </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model.ResidentList)
+            {
+                <tr>
+                    <td>@customer.Resident_Id</td>
+                    <td>@customer.FullName</td>
+                    <td>@customer.Email</td>
+                    <td>@customer.PhoneNumber</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</body>
+</html>
